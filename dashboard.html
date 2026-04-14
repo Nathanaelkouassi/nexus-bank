@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Espace Client - Nexus Bank</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script>
+        // Protéger la page : rediriger si non connecté
+        if (!localStorage.getItem('nexus_token')) {
+            window.location.href = 'login.html';
+        }
+    </script>
+</head>
+
+<body>
+    <div class="glow-effect top-left"></div>
+    <nav class="navbar scrolled">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2L2 7L12 12L22 7L12 2Z" fill="#00F0FF" />
+                    <path d="M2 17L12 22L22 17" stroke="#00F0FF" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                    <path d="M2 12L12 17L22 12" stroke="#0057FF" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                </svg>
+                <span>NEXUS</span>
+            </a>
+            <div class="nav-actions">
+                <span id="userNameDisplay" style="margin-right: 1rem; color: white; font-weight: 500;">Bonjour</span>
+                <button class="btn btn-outline" id="logoutBtn">Déconnexion</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="dashboard-container fade-in-up visible">
+        <aside class="dash-sidebar">
+            <ul id="dashTabs">
+                <li><a href="#" class="tab-link active" data-tab="mes-comptes">🏦 Mes Comptes</a></li>
+                <li><a href="#" class="tab-link" data-tab="virements">💸 Virements</a></li>
+                <li><a href="#" class="tab-link" data-tab="cartes">💳 Cartes</a></li>
+                <li><a href="#" class="tab-link" data-tab="epargne">📈 Épargne</a></li>
+                <li><a href="#" class="tab-link" data-tab="profil">⚙️ Profil</a></li>
+            </ul>
+        </aside>
+        
+        <!-- ONGLET : Mes Comptes -->
+        <section id="mes-comptes" class="dash-main tab-content active">
+            <div class="balance-card">
+                <h3>Solde Total Courant</h3>
+                <h1 id="userBalance">...</h1>
+                <p>Mise à jour à l'instant</p>
+            </div>
+            <div class="transactions">
+                <h3 style="margin-bottom: 1.5rem;">Dernières opérations</h3>
+                <div id="transactionsList">
+                    <p style="color:#8892B0;">Chargement...</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ONGLET : Virements -->
+        <section id="virements" class="dash-main tab-content" style="display:none;">
+            <h2>Effectuer un virement</h2>
+            <br>
+            <div class="auth-card" style="padding: 2rem; border-radius: 15px; border: 1px solid rgba(255,255,255,0.05); background: rgba(0,0,0,0.2);">
+                <form id="transferForm">
+                    <div class="form-group">
+                        <label for="destEmail">Email du bénéficiaire</label>
+                        <input type="email" id="destEmail" placeholder="exemple@gmail.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="montantTransfert">Montant (€)</label>
+                        <input type="number" id="montantTransfert" placeholder="ex: 50" min="1" step="0.01" required>
+                    </div>
+                    <p id="transferError" style="color: #FF4A4A; display: none; margin-bottom: 1rem; font-size: 0.9rem;"></p>
+                    <p id="transferSuccess" style="color: #00F0FF; display: none; margin-bottom: 1rem; font-size: 0.9rem;"></p>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Envoyer l'argent</button>
+                </form>
+            </div>
+        </section>
+
+        <section id="cartes" class="dash-main tab-content" style="display:none;">
+            <h2>Mes Cartes</h2>
+            <p style="color:#8892B0; margin-top:1rem;">Vous avez une carte Nexus Black Premium active.</p>
+        </section>
+        <section id="epargne" class="dash-main tab-content" style="display:none;">
+            <h2>Mon Épargne</h2>
+            <p style="color:#8892B0; margin-top:1rem;">Compte sur livret ouvert. Taux actuel: 2.5%</p>
+        </section>
+        <section id="profil" class="dash-main tab-content" style="display:none;">
+            <h2>Mon Profil</h2>
+            <p style="color:#8892B0; margin-top:1rem;">Informations de sécurité et préférences du compte protégées.</p>
+        </section>
+    </main>
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administration - Nexus Bank</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .admin-container {
+            max-width: 1000px;
+            margin: 120px auto 50px auto;
+            padding: 2rem;
+            background: rgba(26, 26, 36, 0.6);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+        .admin-header h1 {
+            background: linear-gradient(90deg, #00F0FF, #0057FF);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .user-table {
+            width: 100%;
+            border-collapse: collapse;
+            color: #fff;
+        }
+        .user-table th, .user-table td {
+            padding: 1.2rem;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .user-table th {
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            color: #8892B0;
+            letter-spacing: 1px;
+        }
+        .user-table tr:hover {
+            background: rgba(0, 240, 255, 0.05);
+        }
+        .badge {
+            background: rgba(0, 240, 255, 0.15);
+            color: #00F0FF;
+            padding: 4px 10px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="glow-effect top-left"></div>
+    <nav class="navbar scrolled">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2L2 7L12 12L22 7L12 2Z" fill="#00F0FF" />
+                    <path d="M2 17L12 22L22 17" stroke="#00F0FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                    <path d="M2 12L12 17L22 12" stroke="#0057FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span>NEXUS ADMIN</span>
+            </a>
+            <a href="index.html" class="btn btn-outline">Retour au site</a>
+        </div>
+    </nav>
+
+    <main class="admin-container fade-in-up visible">
+        <div class="admin-header">
+            <h1>Liste des Comptes Clients</h1>
+            <span class="badge" id="totalUsers">0 compte(s)</span>
+        </div>
+        
+        <table class="user-table">
+            <thead>
+                <tr>
+                    <th>Nom Complet</th>
+                    <th>Email</th>
+                    <th>Solde</th>
+                    <th>Date de création</th>
+                </tr>
+            </thead>
+            <tbody id="usersTableBody">
+                <tr><td colspan="4" style="text-align: center;">Chargement des données...</td></tr>
+            </tbody>
+        </table>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            // Sécurité basique pour empêcher un visiteur curieux
+            const codeSecret = prompt("Accès Réservé. Entrez la clé administrateur :");
+            if(codeSecret !== "nexusVIP") {
+                document.body.innerHTML = '<div style="display:flex; justify-content:center; align-items:center; height:100vh; color:#FF4A4A; font-size:2rem; font-family:Inter,sans-serif;">Accès Refusé</div>';
+                return;
+            }
+
+            const tableBody = document.getElementById('usersTableBody');
+            const totalUsersBox = document.getElementById('totalUsers');
+
+            try {
+                const response = await fetch('/api/user/all');
+                const users = await response.json();
+
+                tableBody.innerHTML = ''; // Vider le chargement
+
+                if(users.length === 0) {
+                    tableBody.innerHTML = '<tr><td colspan="4" style="text-align: center; color: #8892B0;">Aucun compte créé pour le moment.</td></tr>';
+                } else {
+                    totalUsersBox.textContent = users.length + ' compte(s)';
+                    
+                    users.forEach(user => {
+                        const date = new Date(user.dateCreation).toLocaleDateString('fr-FR', {
+                            day: 'numeric', month: 'short', year: 'numeric'
+                        });
+                        const soldeFormatted = new Intl.NumberFormat('fr-FR').format(user.solde) + ' €';
+                        
+                        const tr = document.createElement('tr');
+                        tr.innerHTML = `
+                            <td style="font-weight: 600;">${user.nom}</td>
+                            <td style="color: #8892B0;">${user.email}</td>
+                            <td style="color: #00F0FF; font-weight: 600;">${soldeFormatted}</td>
+                            <td>${date}</td>
+                        `;
+                        tableBody.appendChild(tr);
+                    });
+                }
+            } catch (err) {
+                console.error(err);
+                tableBody.innerHTML = '<tr><td colspan="4" style="text-align: center; color: #FF4A4A;">Erreur de connexion au serveur backend. Laissez bien votre terminal allumé !</td></tr>';
+            }
+        });
+    </script>
+</body>
+</html>
