@@ -1071,5 +1071,42 @@ footer {
 @media (max-width: 768px) {
     .dashboard-container {
         grid-template-columns: 1fr;
+        margin-top: 80px;
+        padding: 0 1rem;
+    }
+    
+    .dash-sidebar {
+        padding: 1rem;
+        margin-bottom: -1rem;
+    }
+
+    .dash-sidebar ul#dashTabs {
+        display: flex;
+        overflow-x: auto;
+        white-space: nowrap;
+        gap: 1rem;
+        padding-bottom: 0.5rem;
+    }
+
+    .dash-sidebar ul#dashTabs::-webkit-scrollbar {
+        height: 4px;
+    }
+    .dash-sidebar ul#dashTabs::-webkit-scrollbar-thumb {
+        background: var(--primary);
+        border-radius: 4px;
+    }
+
+    .auth-panel {
+        padding: 2rem 1.5rem;
+    }
+
+    .balance-card h1 {
+        font-size: 2.2rem;
+    }
+
+    .tx-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
     }
 }
